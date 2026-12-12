@@ -30,5 +30,6 @@ public:
   std::vector<structure::PoseTimestampPair> FetchPose();
 
   bool SeesTag() const { return seesTag; }
+  void SetCameraInBotSpace(const frc::Transform3d& cameraInBotSpace);
 };
-}  // namespace turbolib::perception
+}
