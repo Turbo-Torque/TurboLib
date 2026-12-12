@@ -6,6 +6,7 @@
 #include <cassert>
 #include <vector>
 
+#include "frc/DataLogManager.h"
 #include "frc/geometry/Pose2d.h"
 #include "turbolib/structure/PoseTimestampPair.hpp"
 
@@ -45,10 +46,7 @@ void TurboPoseEstimator::TryVisionUpdateWithCamera(turbolib::perception::TurboPh
 }
 
 void TurboPoseEstimator::UpdateWithAllAvailableVisionMeasurements(const frc::Rotation2d& gyroAngle) {
-  // FIXED: this used to return early (skipping the limelightCameras loop below entirely) whenever
-  // localizationCameras was empty — true whenever PhotonVision cameras are disabled/commented out,
-  // even with Limelight cameras configured and working. Looping over an empty vector is already a
-  // no-op, so the guard wasn't needed in the first place.
+  
   for (auto& camera : localizationCameras) {
     TryVisionUpdateWithCamera(*camera, gyroAngle);
   }

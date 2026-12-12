@@ -54,7 +54,7 @@ class TurboPoseEstimator {
         std::make_unique<turbolib::perception::TurboPhotonCamera>(cameraName, cameraInBotSpace, field, enableSim));
   }
 
-  void AddLimelightCamera(const std::string& limelightName, const frc::Transform3d& cameraInBotSpace) {
+void AddLimelightCamera(const std::string& limelightName, const frc::Transform3d& cameraInBotSpace) {
     limelightCameras.push_back(
         std::make_unique<turbolib::perception::TurboLimelightCamera>(limelightName, cameraInBotSpace));
 }
